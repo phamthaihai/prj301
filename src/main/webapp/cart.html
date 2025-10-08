@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="vi">
+    <head>
+        <meta charset="UTF-8">
+        <title>Giỏ Hàng - KO PIN SHOP</title>
+        <style>
+            .payment-method.selected {
+                background-color: #d0ebff; /* Phông xanh khi chọn */
+                border-color: #007bff;
+            }
+            body {
+                font-family: Arial, sans-serif;
+                background-color: #f7f7f7;
+                padding: 20px;
+            }
+            .container {
+                max-width: 800px;
+                margin: auto;
+                background-color: #ffffff;
+                padding: 30px;
+                border-radius: 10px;
+                box-shadow: 0px 0px 10px #ccc;
+            }
+            h2 {
+                text-align: center;
+                margin-bottom: 30px;
+            }
+            .payment-methods {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+                gap: 20px;
+            }
+            .method {
+                text-align: center;
+                padding: 15px;
+                border: 1px solid #ddd;
+                border-radius: 8px;
+                transition: 0.3s;
+                background-color: #fefefe;
+            }
+            .method:hover {
+                box-shadow: 0px 0px 10px #aaa;
+                cursor: pointer;
+            }
+            .method img {
+                max-width: 80px;
+                height: auto;
+                margin-bottom: 10px;
+            }
+            .method-name {
+                font-size: 16px;
+                font-weight: bold;
+            }
+            .pay{
+                margin-top: 3%;
+                background-color: #007bff; /* Màu xanh dương */
+                color: white;
+                padding: 10px 25px;
+                border: none;
+                border-radius: 5px;
+                cursor: pointer;
+                font-size: 1em;
+                min-width: 120px; /* Đảm bảo nút có độ rộng tối thiểu */
+                text-align: center;
+                transition: background-color 0.3s ease;
+                margin-left: 45%;
+            }
+
+            * {
+                box-sizing: border-box;
+            }
+            html, body {
+                margin: 0;
+                padding: 0;
+                height: 100%;
+                font-family: Arial, sans-serif;
+            }
+            body {
+                display: flex;
+                flex-direction: column;
+            }
+            .container {
+                flex: 1;
+                padding: 20px;
+            }
+            header {
+                background: linear-gradient(to right, #6a11cb, #a044ff);
+                color: white;
+                padding: 15px 30px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+            .logo {
+                font-weight: bold;
+                font-size: 20px;
+                color: white;
+                text-decoration: none;
+            }
+            nav a {
+                margin-left: 20px;
+                text-decoration: none;
+                color: white;
+            }
+            nav a:hover {
+                text-decoration: underline;
+            }
+            h1 {
+                color: #5a00cc;
+            }
+            table {
+                width: 100%;
+                border-collapse: collapse;
+                margin-top: 20px;
+            }
+            th, td {
+                padding: 10px;
+                border: 1px solid #ccc;
+                text-align: center;
+            }
+            select {
+                padding: 4px 6px;
+                border-radius: 4px;
+            }
+            .remove-btn {
+                background-color: red;
+                color: white;
+                padding: 5px 10px;
+                border: none;
+                border-radius: 4px;
+                cursor: pointer;
+            }
+            .remove-btn:hover {
+                background-color: darkred;
+            }
+            .total {
+                text-align: right;
+                font-weight: bold;
+                font-size: 18px;
+                margin-top: 20px;
+            }
+            footer {
+                background: linear-gradient(to right, #6a11cb, #a044ff);
+                color: white;
+                text-align: center;
+                padding: 20px;
+            }
+        </style>
+        <!-- Bootstrap (chỉ để dùng class .btn cho nút +/-) -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    </head>
+    <body>
+
+        <!-- HEADER -->
+        <header>
+            <div><a class="logo" href="index.jsp">👜KO PIN SHOP</a></div>
+            <nav>
+                <a href="index.jsp">Trang chủ</a>
+                <a href="prod.html">Sản phẩm</a>
+                <a href="cart.html">Giỏ hàng</a>
+                <a href="about.html">Giới thiệu</a>
+                <a href="login.jsp">Đăng nhập</a>
+            </nav>
+        </header>
+
+        <!-- NỘI DUNG -->
+        <div class="container">
+            <h1>🛒 Giỏ hàng của bạn</h1>
+
+            <table id="cart-table">
+                <thead>
+                    <tr>
+                        <th>Tên sản phẩm</th>
+                        <th>Màu sắc</th>
+                        <th>Kích cỡ</th>
+                        <th>Giá</th>
+                        <th>Số lượng</th>
+                        <th>Thành tiền</th>
+                        <th>Hành động</th>
+                    </tr>
+                </thead>
+                <tbody id="cart-body"></tbody>
+            </table>
+
+            <div class="total" id="total-price">Tổng: 0đ</div> <br><!-- comment -->
+
+            <div class="payment">
+                <div class="container">
+                    <h2>Chọn Phương Thức Thanh Toán</h2>
+                    <div class="payment-methods">
+                        <div class="method">
+                            <img src="https://th.bing.com/th/id/OIP.i-fhh7Ug1sg2jU8AErO9CwHaFX?w=259&h=187&c=7&r=0&o=5&pid=1.7" alt="Thanh toán tiền mặt">
+                            <div class="method-name">Tiền mặt</div>
+                        </div>
+                        <div class="method">
+                            <img src="https://down-vn.img.susercontent.com/file/d4bbea4570b93bfd5fc652ca82a262a8" alt="Thẻ tín dụng">
+                            <div class="method-name">Thẻ tín dụng / ghi nợ</div>
+                        </div>
+                        <div class="method">
+                            <img src="https://th.bing.com/th/id/OIP.CfwaV4KaFBMfCFbpg5EJ1AHaHa?w=174&h=180&c=7&r=0&o=5&pid=1.7" alt="Chuyển khoản">
+                            <div class="method-name">Chuyển khoản ngân hàng</div>
+                        </div>
+                        <div class="method">
+                            <img src="https://th.bing.com/th/id/OIP.V-l9BYEoGF2nzqky5ta0hQHaFj?w=200&h=180&c=7&r=0&o=7&pid=1.7&rm=3" alt="Momo">
+                            <div class="method-name">Ví Momo</div>
+                        </div>
+                        <div class="method">
+                            <img src="https://th.bing.com/th/id/OIP.m5j2EIiqruEJiS7v4o_ELAHaHa?w=163&h=180&c=7&r=0&o=7&pid=1.7&rm=3" alt="ZaloPay">
+                            <div class="method-name">ZaloPay</div>
+                        </div>
+                    </div>
+                </div>
+                <form action="ConfirmOrderServlet" method="post" onsubmit="return submitSelectedMethod();">
+                    <input type="hidden" name="method" id="selectedMethod">
+                    <button type="submit" class="pay">Thanh toán</button>
+                </form>
+            </div>
+
+            <script>
+                /* ---------- DỮ LIỆU GIỎ HÀNG ---------- */
+                const cart = JSON.parse(localStorage.getItem('cart')) || [];
+                const cartBody = document.getElementById('cart-body');
+                const totalPriceElement = document.getElementById('total-price');
+
+                /* Nhãn hiển thị cho dropdown */
+                const colorLabels = {xanh: 'Xanh', do: 'Đỏ', tim: 'Tím', vang: 'Vàng'};
+                const sizeLabels = {m: 'M', l: 'L', xl: 'XL', xxl: 'XXL'};
+
+                function optionHTML(value, label, selected) {
+                    return `<option value="${value}" ${selected === value ? 'selected' : ''}>${label}</option>`;
+                }
+
+                /* ---------- VẼ GIỎ HÀNG ---------- */
+                function renderCart() {
+                    cartBody.innerHTML = '';
+                    let total = 0;
+
+                    cart.forEach((item, index) => {
+                        // Nếu chưa có giá trị mặc định, set luôn
+                        if (!item.color)
+                            item.color = 'xanh';
+                        if (!item.size)
+                            item.size = 'm';
+
+                        const itemTotal = item.quantity * item.price;
+                        total += itemTotal;
+
+                        const colorSelect = `
+                    <select onchange="updateColor(${index}, this.value)">
+                      ${Object.entries(colorLabels).map(([val, lab]) =>
+                            optionHTML(val, lab, item.color)
+                        ).join('')}
+                    </select>`;
+
+                        const sizeSelect = `
+                    <select onchange="updateSize(${index}, this.value)">
+                      ${Object.entries(sizeLabels).map(([val, lab]) =>
+                            optionHTML(val, lab, item.size)
+                        ).join('')}
+                    </select>`;
+
+                        const row = document.createElement('tr');
+                        row.innerHTML = `
+                    <td>${item.name}</td>
+                    <td>${colorSelect}</td>
+                    <td>${sizeSelect}</td>
+                    <td>${Number(item.price).toLocaleString()}đ</td>
+                    <td>
+                      <button onclick="changeQuantity(${index}, -1)" class="btn btn-sm btn-secondary">-</button>
+                      <span style="margin: 0 10px;">${item.quantity}</span>
+                      <button onclick="changeQuantity(${index}, 1)" class="btn btn-sm btn-secondary">+</button>
+                    </td>
+                    <td>${itemTotal.toLocaleString()}đ</td>
+                    <td><button class="remove-btn" onclick="removeItem(${index})">Xóa</button></td>
+                  `;
+                        cartBody.appendChild(row);
+                    });
+
+                    totalPriceElement.textContent = `Tổng: ${total.toLocaleString()}đ`;
+                }
+
+                /* ---------- CẬP NHẬT THÔNG TIN ---------- */
+                function updateColor(index, newColor) {
+                    cart[index].color = newColor;
+                    localStorage.setItem('cart', JSON.stringify(cart));
+                }
+
+                function updateSize(index, newSize) {
+                    cart[index].size = newSize;
+                    localStorage.setItem('cart', JSON.stringify(cart));
+                }
+
+                function changeQuantity(index, delta) {
+                    cart[index].quantity += delta;
+                    if (cart[index].quantity < 1)
+                        cart[index].quantity = 1;
+                    localStorage.setItem('cart', JSON.stringify(cart));
+                    renderCart();
+                }
+
+                function removeItem(index) {
+                    cart.splice(index, 1);
+                    localStorage.setItem('cart', JSON.stringify(cart));
+                    renderCart();
+                }
+
+                /* ---------- KHỞI TẠO ---------- */
+                renderCart();
+            </script>
+        </div>
+
+
+
+        <!-- FOOTER -->
+        <footer>
+            <div><strong>KO PIN SHOP</strong></div>
+            <div>© 2025 KO PIN SHOP. All rights reserved.</div>
+            <div>
+                Chính sách bảo mật | Điều khoản dịch vụ | Liên hệ<br>
+                Địa chỉ: 123 Đường Lạc Long Quân, Quận Tân Bình, TP.HCM<br>
+                Email: hotro@kopinshop.vn | Hotline: 0909 999 999
+            </div>
+        </footer>
+
+    </body>
+</html>
